@@ -1,4 +1,4 @@
-# 🌱 AGRA — Red Agroalimentaria Hidalguense
+# AGRA — Red Agroalimentaria Hidalguense
 
 Plataforma web geoespacial para la ubicación de huertos familiares, aprovechamiento de hortalizas de traspatio y logística sostenible en **Mixquiahuala de Juárez, Hidalgo, México**.
 
@@ -6,25 +6,25 @@ Proyecto Integrador de 5º Semestre — **Instituto Tecnológico Superior del Oc
 
 ---
 
-## 🎯 Propósito del proyecto
+## Propósito del proyecto
 
 Conectar directamente a productores de traspatio y huertos locales con los vecinos de su colonia, evitando el desperdicio de excedentes agrícolas, reduciendo la huella de carbono por transporte foráneo y fortaleciendo la economía familiar sin intermediarios.
 
 ---
 
-## ✨ Funcionalidades principales
+## Funcionalidades principales
 
-- **🗺️ Explorar Huertos (Mapa Interactivo):** Visualización con **Leaflet** (vista callejero OpenStreetMap y vista satelital Esri), filtrado por especie/hortaliza y detalle de cultivos y cosechas disponibles.
-- **🛒 Reserva / Apartado de Cosechas:** Los usuarios invitados pueden apartar cosechas disponibles en tiempo real con descuento automático de inventario mediante transacciones PDO.
-- **📦 Gestión de Pedidos:** Panel exclusivo para Jefes de Campo, productores y Administradores para confirmar, marcar como entregado o cancelar pedidos (con reintegro automático de stock) y contacto directo por WhatsApp.
-- **🌿 Gestión de Huertos y Cultivos:** Alta de huertos con ubicación geoespacial (`POINT`), seguimiento de cultivos, confirmación de labores agrícolas y eliminación segura en cascada.
-- **📊 Módulo de Desarrollo Sustentable:** Sección informativa e interactiva con el enfoque de Triple Resultado (Ambiental, Social, Económico), alineación con los ODS (2, 11 y 12) y simulador de huella de carbono.
-- **🔐 Control de Acceso por Roles (RBAC):** Diferenciación de permisos para *Administrador*, *Jefe de Campo*, *Ingeniero Agrónomo*, *Jornalero* e *Invitado*.
-- **📧 Recuperación de Contraseña:** Envío de códigos de verificación mediante SMTP (PHPMailer).
+- ** Explorar Huertos (Mapa Interactivo):** Visualización con **Leaflet** (vista callejero OpenStreetMap y vista satelital Esri), filtrado por especie/hortaliza y detalle de cultivos y cosechas disponibles.
+- ** Reserva / Apartado de Cosechas:** Los usuarios invitados pueden apartar cosechas disponibles en tiempo real con descuento automático de inventario mediante transacciones PDO.
+- ** Gestión de Pedidos:** Panel exclusivo para Jefes de Campo, productores y Administradores para confirmar, marcar como entregado o cancelar pedidos (con reintegro automático de stock) y contacto directo por WhatsApp.
+- ** Gestión de Huertos y Cultivos:** Alta de huertos con ubicación geoespacial (`POINT`), seguimiento de cultivos, confirmación de labores agrícolas y eliminación segura en cascada.
+- ** Módulo de Desarrollo Sustentable:** Sección informativa e interactiva con el enfoque de Triple Resultado (Ambiental, Social, Económico), alineación con los ODS (2, 11 y 12) y simulador de huella de carbono.
+- ** Control de Acceso por Roles (RBAC):** Diferenciación de permisos para *Administrador*, *Jefe de Campo*, *Ingeniero Agrónomo*, *Jornalero* e *Invitado*.
+- ** Recuperación de Contraseña:** Envío de códigos de verificación mediante SMTP (PHPMailer).
 
 ---
 
-## 🛠️ Tecnologías utilizadas
+##  Tecnologías utilizadas
 
 - **Frontend:** HTML5, CSS3 personalizado, JavaScript (ES6+), Leaflet.js
 - **Backend:** PHP 8+ (PDO, sesiones seguras `HttpOnly`, `password_hash`)
@@ -33,7 +33,7 @@ Conectar directamente a productores de traspatio y huertos locales con los vecin
 
 ---
 
-## 📂 Estructura del repositorio
+##  Estructura del repositorio
 
 ```text
 agra/
@@ -49,7 +49,7 @@ agra/
 
 ---
 
-## 🚀 Instalación local (XAMPP)
+##  Instalación local (XAMPP)
 
 1. Clona este repositorio dentro de la carpeta `htdocs` de XAMPP (`C:\xampp\htdocs\agra`).
 2. Inicia **Apache** y **MySQL** desde el panel de control de XAMPP.
