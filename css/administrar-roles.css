@@ -1,0 +1,289 @@
+/* ==========================================================
+   AGRA · Administrar roles
+   Se carga DESPUÉS de home.css y registro-huerto.css: reutiliza
+   variables, fuentes, fondo, encabezado, tarjeta y botones.
+   ========================================================== */
+
+.roles-tablero {
+  max-width: 56rem;
+}
+
+.roles-tablero :focus-visible,
+.dialogo :focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 2px;
+}
+
+.boton--enlace {
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* ---------- Bloques: solicitudes y empleados ---------- */
+
+.bloque {
+  margin-bottom: 1.8rem;
+}
+
+.bloque:last-of-type {
+  margin-bottom: 0;
+}
+
+.bloque__titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.2rem;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.bloque__nota {
+  margin: 0 0 0.9rem;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.contador {
+  min-width: 1.6rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--verde);
+  color: var(--blanco);
+  font-family: var(--fuente-botones);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.contador[hidden] {
+  display: none;
+}
+
+/* ---------- Filas de personas ---------- */
+
+.personas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.personas:empty {
+  display: none;
+}
+
+.persona {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.8rem 1rem;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+.persona--solicitud {
+  border-color: #fcd34d;
+  background: #fffbeb;
+}
+
+.persona__icono {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background: #dcfce7;
+}
+
+.persona--solicitud .persona__icono {
+  background: #fef3c7;
+}
+
+.persona__icono svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  fill: none;
+  stroke: var(--verde);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.persona--solicitud .persona__icono svg {
+  stroke: #92400e;
+}
+
+.persona__datos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.persona__nombre {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+
+.persona__detalle {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+}
+
+.persona__aviso {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  color: #92400e;
+}
+
+.etiqueta-rol {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 0.15rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: #e5e7eb;
+  color: #374151;
+  font-family: var(--fuente-botones);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.persona__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.persona__rol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 12rem;
+}
+
+.persona__rol label {
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.persona__select {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 2px solid var(--borde-campo);
+  border-radius: 6px;
+  background: var(--blanco);
+  color: var(--texto);
+  font: inherit;
+}
+
+.persona__select:focus {
+  border-color: var(--verde);
+}
+
+.persona__select:disabled {
+  background: #f3f4f6;
+  cursor: wait;
+}
+
+.vacio,
+.cargando {
+  margin: 0;
+  padding: 1rem;
+  border: 2px dashed #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.vacio[hidden],
+.cargando[hidden] {
+  display: none;
+}
+
+.cargando {
+  border: 0;
+}
+
+.roles-tablero > .mensaje {
+  margin-bottom: 1rem;
+}
+
+/* ---------- Ventana de confirmación ---------- */
+
+.dialogo {
+  width: min(30rem, calc(100vw - 2rem));
+  padding: 1.4rem 1.5rem 1.2rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--blanco);
+  color: var(--texto);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.dialogo::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.dialogo__titulo {
+  margin: 0 0 0.7rem;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.dialogo__texto {
+  margin: 0 0 0.6rem;
+  line-height: 1.45;
+}
+
+.dialogo__botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+
+@media (max-width: 640px) {
+  .persona {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    padding: 0.8rem;
+  }
+
+  .persona__icono {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .persona__acciones,
+  .persona__rol {
+    grid-column: 1 / -1;
+  }
+
+  .persona__acciones .boton {
+    flex: 1;
+  }
+
+  .persona__rol {
+    min-width: 0;
+  }
+
+  .dialogo__botones .boton {
+    flex: 1;
+  }
+}

@@ -1,0 +1,14 @@
+# Credenciales y configuración sensible
+phps/mail_config.php
+
+# Respaldos de base de datos y registros
+*.sql
+*.log
+
+# Archivos temporales del sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+

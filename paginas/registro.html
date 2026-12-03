@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AGRA | Registrar usuario</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Noto+Sans:wght@700&family=Ubuntu:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/auth.css">
+  <script src="../js/carrusel.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/registro.js" defer></script>
+</head>
+<body class="pagina-registro">
+
+  <div class="auth">
+
+    <!-- Carrusel de imágenes (las imágenes se definen en js/carrusel.js) -->
+    <aside class="auth__media">
+      <div class="carrusel" data-carrusel role="region" aria-roledescription="carrusel" aria-label="Imágenes de AGRA"></div>
+    </aside>
+
+    <main class="auth__panel">
+      <div class="auth__contenido">
+
+        <a class="auth__logo" href="../index.html" aria-label="AGRA, ir al inicio">
+          <img src="../img/logo-agra-text.png" alt="AGRA">
+        </a>
+
+        <h1>Registrar Usuario</h1>
+        <form class="form" id="form-registro" action="../phps/registro.php" method="post" data-auth>
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Ingresa tu nombre completo" maxlength="150" autocomplete="name" required>
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" placeholder="ejemplo@dominio.com" autocomplete="email" required>
+          </div>
+
+          <div class="campo">
+            <label for="tipo_cuenta">Tipo de cuenta / Propósito</label>
+            <select id="tipo_cuenta" name="tipo_cuenta" required>
+              <option value="Invitado" selected>Consumidor / Visitante (Explorar huertos y precios)</option>
+              <option value="Trabajador">Trabajador agrícola (Jornalero / Solicitud a huertos)</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="contrasena">Contraseña</label>
+            <input id="contrasena" name="contrasena" type="password" placeholder="Crea tu contraseña" minlength="8" maxlength="72" autocomplete="new-password" required>
+          </div>
+
+          <div class="campo">
+            <label for="confirmar">Confirmar Contraseña</label>
+            <input id="confirmar" name="confirmar" type="password" placeholder="Repite tu contraseña" autocomplete="new-password" required>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" name="terminos" required>
+            <span>Acepto los <a href="informacion-legal.html" target="_blank" rel="noopener">Términos y Condiciones</a></span>
+          </label>
+
+          <p class="form__mensaje" id="mensaje" role="alert" hidden></p>
+
+          <button class="btn" type="submit">Registrar</button>
+        </form>
+
+        <p class="enlaces">
+          <span>¿Ya tienes cuenta?</span>
+          <a href="login.html">Inicia sesión</a>
+        </p>
+
+      </div>
+
+      <footer class="auth__pie">AGRA Web v1.0 · Codexia</footer>
+    </main>
+
+  </div>
+
+</body>
+</html>

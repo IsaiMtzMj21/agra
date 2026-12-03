@@ -1,0 +1,517 @@
+/* ============================================================
+   desarrollo-sustentable.css — AGRA & ITSOEH
+   Materia: Desarrollo Sustentable (5º Semestre)
+   ============================================================ */
+
+.ds-wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  color: var(--blanco);
+  font-family: var(--fuente-texto);
+}
+
+/* ---- Hero Section con gradiente ecológico ---- */
+.ds-hero {
+  position: relative;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(20, 83, 45, 0.95), rgba(15, 23, 42, 0.98)), url('../img/mixq.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 3.5rem 2.5rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  overflow: hidden;
+}
+
+.ds-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 30px;
+  background: rgba(34, 197, 94, 0.18);
+  border: 1px solid #22c55e;
+  color: #86efac;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.2rem;
+}
+
+.ds-hero__titulo {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  color: #fff;
+}
+
+.ds-hero__titulo span {
+  color: #4ade80;
+}
+
+.ds-hero__desc {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 780px;
+  color: #e2e8f0;
+  margin-bottom: 1.8rem;
+}
+
+.ds-hero__metas {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 1.2rem;
+}
+
+.ds-hero__metas strong {
+  color: #86efac;
+}
+
+/* ---- KPIs Interactivos en Tiempo Real ---- */
+.ds-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+.kpi-card {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 14px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card:hover {
+  transform: translateY(-4px);
+  border-color: #22c55e;
+  box-shadow: 0 12px 28px rgba(34, 197, 94, 0.15);
+}
+
+.kpi-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: #22c55e;
+}
+
+.kpi-card__icono {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.kpi-card__numero {
+  font-family: var(--fuente-titulos);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+
+.kpi-card__etiqueta {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #9ca3af;
+  margin-bottom: 0.3rem;
+}
+
+.kpi-card__nota {
+  font-size: 0.76rem;
+  color: #6b7280;
+  line-height: 1.3;
+}
+
+/* ---- Navegación de Pestañas / Bloques ---- */
+.ds-tabs {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #374151;
+  padding-bottom: 0.5rem;
+  overflow-x: auto;
+}
+
+.ds-tab-btn {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  font-family: var(--fuente-titulos);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.ds-tab-btn:hover {
+  color: #fff;
+  background: #1f2937;
+}
+
+.ds-tab-btn.activo {
+  background: #15803d;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(22, 128, 61, 0.3);
+}
+
+/* ---- Paneles de Contenido ---- */
+.ds-panel {
+  display: none;
+  animation: fadeInTab 0.35s ease;
+}
+
+.ds-panel.activo {
+  display: block;
+}
+
+@keyframes fadeInTab {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Sección: Las 3 Dimensiones (Triple Resultado) ---- */
+.ds-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.dim-card {
+  background: #111827;
+  border-radius: 16px;
+  border: 1px solid #1f2937;
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.25s;
+}
+
+.dim-card:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.dim-card--ambiental:hover { border-color: #22c55e; }
+.dim-card--social:hover    { border-color: #f59e0b; }
+.dim-card--economica:hover { border-color: #3b82f6; }
+
+.dim-card__cab {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.dim-card__icon {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+}
+
+.dim-card--ambiental .dim-card__icon { background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; color: #4ade80; }
+.dim-card--social    .dim-card__icon { background: rgba(245, 158, 11, 0.15); border: 1px solid #f59e0b; color: #fbbf24; }
+.dim-card--economica .dim-card__icon { background: rgba(59, 130, 246, 0.15); border: 1px solid #3b82f6; color: #60a5fa; }
+
+.dim-card__titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 1.25rem;
+  margin: 0;
+  color: #fff;
+}
+
+.dim-card__sub {
+  font-size: 0.82rem;
+  color: #9ca3af;
+}
+
+.dim-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dim-card li {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #d1d5db;
+  padding-left: 1.3rem;
+  position: relative;
+}
+
+.dim-card li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  font-size: 0.8rem;
+  color: #22c55e;
+}
+
+.dim-card__tag {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  background: #1f2937;
+  color: #cbd5e1;
+}
+
+/* ---- ODS Cards ---- */
+.ods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.ods-card {
+  border-radius: 16px;
+  padding: 1.8rem;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s;
+}
+
+.ods-card:hover {
+  transform: translateY(-4px);
+}
+
+.ods-card--2 {
+  background: linear-gradient(135deg, #d3a029, #9c7314);
+}
+
+.ods-card--12 {
+  background: linear-gradient(135deg, #bf8b2e, #8a5e12);
+}
+
+.ods-card--11 {
+  background: linear-gradient(135deg, #fd9d24, #c96e05);
+}
+
+.ods-card__num {
+  font-family: var(--fuente-titulos);
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.35;
+  position: absolute;
+  right: 1.2rem;
+  top: 1rem;
+}
+
+.ods-card__cab {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ods-card__icon {
+  font-size: 2.2rem;
+}
+
+.ods-card__titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.ods-card__texto {
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: #fef3c7;
+  margin: 0;
+}
+
+.ods-card__agra {
+  background: rgba(0,0,0,0.25);
+  border-radius: 10px;
+  padding: 0.8rem;
+  font-size: 0.85rem;
+}
+
+.ods-card__agra strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: #fff;
+}
+
+/* ---- Calculadora Interactiva de Huella de Carbono ---- */
+.calc-contenedor {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 18px;
+  padding: 2.2rem;
+  margin-top: 1.5rem;
+}
+
+.calc-contenedor__cab {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 2rem;
+}
+
+.calc-contenedor__cab h2 {
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  color: #fff;
+  margin: 0 0 0.5rem;
+}
+
+.calc-contenedor__cab p {
+  font-size: 0.95rem;
+  color: #9ca3af;
+  margin: 0;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.calc-slider-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.calc-control label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 0.5rem;
+  color: #e5e7eb;
+}
+
+.calc-control input[type="range"] {
+  width: 100%;
+  accent-color: #22c55e;
+  height: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.calc-resultados {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.res-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 0.75rem;
+}
+
+.res-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.res-item__lbl {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.res-item__val {
+  font-family: var(--fuente-titulos);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #4ade80;
+}
+
+/* ---- Ficha Técnica Académica (ITSOEH) ---- */
+.ficha-tecnica {
+  background: #111827;
+  border: 1px solid #374151;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-top: 2rem;
+}
+
+.ficha-tecnica__titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 1.25rem;
+  color: #fff;
+  border-bottom: 1px solid #374151;
+  padding-bottom: 0.75rem;
+  margin: 0 0 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ficha-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  font-size: 0.92rem;
+}
+
+.ficha-item strong {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: #9ca3af;
+  margin-bottom: 0.2rem;
+}
+
+.ficha-item span {
+  color: #f3f4f6;
+}
+
+@media (max-width: 768px) {
+  .calc-grid {
+    grid-template-columns: 1fr;
+  }
+  .ds-hero {
+    padding: 2rem 1.5rem;
+  }
+}
+

@@ -1,0 +1,617 @@
+/* ==========================================================
+   AGRA · Registro de huerto
+   Se carga DESPUÉS de home.css: reutiliza variables, fuentes
+   (Montserrat / Ubuntu / Droid Sans) y el fondo de .escenario.
+   ========================================================== */
+
+:root {
+  --borde-campo: #6b7280;
+  --texto-suave: #4b5563;
+  --error: #b91c1c;
+}
+
+/* El foco blanco de home.css no se ve sobre fondo claro */
+.tarjeta :focus-visible,
+.selector :focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 2px;
+}
+
+/* ---------- Encabezado: logo, título y botón de regresar ---------- */
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+}
+
+.encabezado__logo {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 12px;
+  background: var(--blanco);   /* el logo es oscuro: va sobre blanco, como en la barra del home */
+}
+
+.encabezado__logo img {
+  width: 3.1rem;
+  height: 3.1rem;
+  object-fit: contain;
+}
+
+.encabezado h1 {
+  flex: 1;
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.boton-volver {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  border: 2px solid var(--blanco);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--blanco);
+  font-family: var(--fuente-botones);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.boton-volver:hover {
+  background: var(--negro);
+}
+
+.boton-volver svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Tarjeta del formulario ---------- */
+
+.registro {
+  flex: 1;
+  padding: 0.5rem clamp(1rem, 3vw, 2rem) 2.5rem;
+}
+
+.tarjeta {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1.1rem, 3vw, 2rem) 1.8rem;
+  border-radius: 10px;
+  background: var(--blanco);
+  color: var(--texto);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+.tarjeta__titulo {
+  margin: 0 0 0.2rem;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.tarjeta__nota {
+  margin: 0 0 1.2rem;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.5rem;
+}
+
+.columna {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ---------- Campos ---------- */
+
+.campo {
+  margin-bottom: 1rem;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea,
+.campo__ubicacion {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 2px solid var(--borde-campo);
+  border-radius: 6px;
+  background: var(--blanco);
+  color: var(--texto);
+  font: inherit;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo input::placeholder {
+  color: #6b7280;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus,
+.campo__ubicacion:focus {
+  border-color: var(--verde);
+}
+
+.campo [aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.campo__error {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: var(--error);
+}
+
+.campo__error[hidden] {
+  display: none;
+}
+
+/* Botón con aspecto de campo: abre el mapa para elegir la ubicación */
+.campo__ubicacion {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.campo__ubicacion svg {
+  flex: 0 0 1.3rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: var(--verde);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.campo__ubicacion--vacio span {
+  color: #6b7280;
+}
+
+/* Mínimo y máximo con su unidad */
+.campo__unidad {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.campo__unidad input {
+  flex: 1;
+  min-width: 0;
+}
+
+.campo__unidad span {
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+.grupo {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.grupo legend {
+  padding: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.grupo__nota {
+  margin: 0.2rem 0 0.9rem;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Secciones del formulario ---------- */
+
+.destino {
+  margin-bottom: 1.4rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.destino label {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.seccion {
+  min-width: 0;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  border: 0;
+}
+
+.seccion__titulo {
+  display: block;
+  margin: 0 0 0.2rem;
+  padding: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+/* Cultivos: una tarjeta por cultivo agregado */
+.cultivo-form {
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem 1rem;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+.cultivo-form__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.cultivo-form__titulo {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.cultivo-form__campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.5rem;
+}
+
+.cultivo-form__campos .campo {
+  min-width: 0;
+}
+
+.campo--ancho {
+  grid-column: 1 / -1;
+}
+
+.boton--chico {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.boton--agregar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-style: dashed;
+  border-color: var(--verde);
+  color: #14632b;
+}
+
+.boton--agregar svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* Especie: botones de radio con "Otro" y su cuadro de texto */
+.especie {
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.especie legend {
+  padding: 0;
+  margin-bottom: 0.45rem;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.especie:focus {
+  outline: none;
+}
+
+.especie__opciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.2rem, 1fr));
+  gap: 0.4rem;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.55rem;
+  border: 1.5px solid #d1d5db;
+  border-radius: 6px;
+  background: var(--blanco);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.opcion:hover {
+  border-color: var(--verde);
+}
+
+.opcion input[type="radio"] {
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  accent-color: var(--verde);
+}
+
+.opcion:has(input[type="radio"]:checked) {
+  border-color: var(--verde);
+  background: #f0fdf4;
+  font-weight: 500;
+}
+
+/* Al elegir una opción, las demás se atenúan (se puede cambiar de elección) */
+.opcion--apagada {
+  opacity: 0.55;
+}
+
+.opcion--otro {
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  cursor: default;
+}
+
+.opcion__etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+.opcion__texto {
+  flex: 1;
+  min-width: 10rem;
+  padding: 0.45rem 0.6rem;
+  border: 2px solid var(--borde-campo);
+  border-radius: 6px;
+  background: var(--blanco);
+  color: var(--texto);
+  font: inherit;
+}
+
+.opcion__texto:disabled {
+  border-color: #d1d5db;
+  background: #f3f4f6;
+}
+
+.opcion__texto:focus {
+  border-color: var(--verde);
+}
+
+.opcion__texto[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.opcion--otro .campo__error {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.campo__ayuda {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Botones y mensajes ---------- */
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #d1d5db;
+}
+
+.boton {
+  padding: 0.65rem 1.1rem;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-family: var(--fuente-botones);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.boton--verde {
+  background: var(--verde);
+  color: var(--blanco);
+}
+
+.boton--verde:hover:not(:disabled) {
+  background: #14632b;
+}
+
+.boton--claro {
+  border-color: var(--gris-menu);
+  background: var(--blanco);
+  color: var(--texto);
+}
+
+.boton--claro:hover {
+  background: #f1f1f1;
+}
+
+.boton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.boton--enviar {
+  width: 100%;
+  max-width: 16rem;
+  padding: 0.8rem 1.2rem;
+  font-size: 1rem;
+}
+
+.mensaje {
+  width: 100%;
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.mensaje[hidden] {
+  display: none;
+}
+
+.mensaje--ok {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* ---------- Selector de ubicación (ventana con mapa) ---------- */
+
+.selector {
+  width: min(46rem, calc(100vw - 2rem));
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--blanco);
+  color: var(--texto);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.selector::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.selector__cabecera {
+  padding: 1rem 1.2rem 0.8rem;
+}
+
+.selector__cabecera h2 {
+  margin: 0 0 0.2rem;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.selector__cabecera p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.selector__mapa {
+  position: relative;
+  isolation: isolate;
+  height: min(55vh, 28rem);
+  background: #e8e6df;
+  font-family: var(--fuente-texto);
+}
+
+.selector__aviso {
+  margin: 0;
+  padding: 0.6rem 1.2rem;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.9rem;
+}
+
+.selector__aviso[hidden] {
+  display: none;
+}
+
+.selector__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 0.9rem 1.2rem;
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+
+@media (max-width: 760px) {
+  .formulario,
+  .cultivo-form__campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+@media (max-width: 520px) {
+  .encabezado {
+    gap: 0.7rem;
+  }
+
+  .encabezado__logo {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .encabezado__logo img {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  /* Solo la flecha: el nombre queda para lectores de pantalla (aria-label) */
+  .boton-volver {
+    padding: 0.6rem;
+  }
+
+  .boton-volver span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .selector__acciones .boton {
+    flex: 1 1 100%;
+  }
+}

@@ -1,0 +1,248 @@
+/* ==========================================================
+   AGRA · Administrar Cuenta (CSS)
+   ========================================================== */
+
+.pagina-cuenta {
+  background: #f4f6f8;
+  color: var(--texto);
+  min-height: 100vh;
+}
+
+.cuenta-contenedor {
+  max-width: 58rem;
+  margin: 2rem auto 3rem;
+  padding: 0 1.25rem;
+}
+
+.cuenta-cabecera {
+  margin-bottom: 2rem;
+}
+
+.cuenta-cabecera h1 {
+  margin: 0 0 0.35rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1.85rem;
+  color: var(--texto);
+}
+
+.cuenta-cabecera p {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.cuenta-grid {
+  display: grid;
+  grid-template-columns: 20rem 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+/* Tarjetas */
+.tarjeta-cuenta {
+  background: var(--blanco);
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.tarjeta-cuenta__titulo {
+  margin: 0 0 1.2rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--texto);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+/* Foto de perfil */
+.foto-seccion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.foto-avatar-wrapper {
+  position: relative;
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 50%;
+  background: #e5e7eb;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.1rem;
+  border: 3px solid var(--blanco);
+  box-shadow: 0 0 0 2px #d1d5db;
+  overflow: hidden;
+}
+
+.foto-avatar-wrapper svg {
+  width: 60%;
+  fill: #9ca3af;
+}
+
+.foto-btn-cambiar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  background: #f3f4f6;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  color: var(--texto);
+  font-family: var(--fuente-botones);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.foto-btn-cambiar:hover {
+  background: #e5e7eb;
+}
+
+.foto-aviso-proximamente {
+  display: block;
+  margin-top: 0.65rem;
+  font-size: 0.78rem;
+  color: #d97706;
+  font-weight: 600;
+}
+
+.resumen-usuario {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #f3f4f6;
+  width: 100%;
+}
+
+.resumen-usuario p {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+  display: flex;
+  justify-content: space-between;
+}
+
+.resumen-usuario strong {
+  color: var(--texto);
+}
+
+/* Formularios */
+.cuenta-columna-derecha {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.form-fila {
+  margin-bottom: 1.25rem;
+}
+
+.form-fila label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.form-fila input {
+  width: 100%;
+  height: 2.7rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--blanco);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-size: 0.95rem;
+  transition: border-color 0.15s;
+}
+
+.form-fila input:focus {
+  outline: none;
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px rgba(26, 127, 55, 0.15);
+}
+
+.form-fila input[disabled] {
+  background: #f9fafb;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+.form-nota {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+}
+
+.btn-guardar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.4rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--verde);
+  color: var(--blanco);
+  font-family: var(--fuente-botones);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-guardar:hover {
+  background: #146c2e;
+}
+
+.btn-guardar:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* Mensajes de retroalimentación */
+.alerta-cuenta {
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.alerta-cuenta--exito {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.alerta-cuenta--error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+/* Indicador de Seguridad Sugerido */
+.badge-verificado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 20px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .cuenta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

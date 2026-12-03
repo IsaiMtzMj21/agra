@@ -1,0 +1,377 @@
+/* ==========================================================
+   AGRA · Inicio de sesión y registro de usuario
+   Hoja de estilos compartida por login.html y registro.html
+   ========================================================== */
+
+:root {
+  --texto: #1f2937;
+  --texto-suave: #4b5563;
+  --texto-pie: #6b7280;
+  --borde: #c9ccd1;
+  --enlace: #1a62ff;
+  --blanco: #ffffff;
+  --error: #c62828;
+
+  --fuente-titulos: "Montserrat", sans-serif;
+  --fuente-texto: "Ubuntu", sans-serif;
+  /* Droid Sans ya no está en Google Fonts; Noto Sans es su sucesora */
+  --fuente-botones: "Droid Sans", "Noto Sans", sans-serif;
+
+  /* Color del botón principal: cambia según la página */
+  --accion: #2563eb;
+  --accion-hover: #1d4ed8;
+}
+
+.pagina-registro {
+  --accion: #1a7f37;
+  --accion-hover: #146c2e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--blanco);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+}
+
+/* ---------- Estructura de dos columnas ---------- */
+
+.auth {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.auth__media {
+  align-self: start;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  padding: 0.9rem;
+}
+
+.auth__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 2rem 1.5rem 1rem;
+}
+
+.auth__contenido {
+  flex: 1;
+  width: 100%;
+  max-width: 22rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ---------- Logo y título ---------- */
+
+.auth__logo {
+  align-self: center;
+  display: block;
+  width: 6.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.auth__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+h1 {
+  margin: 0 0 1.75rem;
+  text-align: center;
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  line-height: 1.15;
+}
+
+/* ---------- Formulario ---------- */
+
+.campo {
+  margin-bottom: 1.1rem;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--texto-suave);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  height: 2.7rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  background: var(--blanco);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+}
+
+.campo select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.1rem;
+  padding-right: 2.2rem;
+  appearance: none;
+}
+
+.campo input::placeholder {
+  color: var(--texto-pie);
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accion) 35%, transparent);
+  border-color: var(--accion);
+}
+
+.campo input:user-invalid {
+  border-color: var(--error);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1.4rem 0 1rem;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.check input {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  accent-color: var(--accion);
+}
+
+.btn {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accion);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  color: var(--blanco);
+  font-family: var(--fuente-botones);
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--accion-hover);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 3px;
+}
+
+/* ---------- Enlaces y pie ---------- */
+
+.enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 0.75rem;
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+a {
+  color: var(--enlace);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.auth__pie {
+  padding-top: 1.5rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--texto-pie);
+}
+
+/* ---------- Carrusel ---------- */
+
+.carrusel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #14532d;
+}
+
+.carrusel__pista {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s ease;
+}
+
+.carrusel__slide {
+  flex: 0 0 100%;
+  height: 100%;
+}
+
+.carrusel__slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Degradado inferior para que los controles se vean sobre cualquier imagen */
+.carrusel::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 5rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.4));
+  pointer-events: none;
+}
+
+.carrusel__flecha {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--blanco);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color 0.2s ease;
+}
+
+.carrusel__flecha:hover {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.carrusel__flecha--anterior { left: 0.75rem; }
+.carrusel__flecha--siguiente { right: 0.75rem; }
+
+.carrusel__flecha svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carrusel__puntos {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1rem;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.carrusel__punto {
+  width: 0.7rem;
+  height: 0.7rem;
+  padding: 0;
+  border: 2px solid var(--blanco);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carrusel__punto[aria-current="true"] {
+  background: var(--blanco);
+}
+
+.carrusel__flecha:focus-visible,
+.carrusel__punto:focus-visible {
+  outline: 3px solid var(--blanco);
+  outline-offset: 2px;
+}
+
+/* ---------- Pantallas pequeñas: el carrusel pasa arriba como banner ---------- */
+
+@media (max-width: 860px) {
+  .auth {
+    grid-template-columns: 1fr;
+  }
+
+  .auth__media {
+    position: static;
+    height: 14rem;
+    padding: 0.75rem 0.75rem 0;
+  }
+
+  .auth__panel {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrusel__pista,
+  .carrusel__flecha,
+  .btn {
+    transition: none;
+  }
+}
+
+/* ---------- Mensajes del servidor ---------- */
+
+.form__mensaje {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--error);
+  border-radius: 4px;
+  background: #fdecea;
+  color: #8e1b1b;
+  font-size: 0.9rem;
+}
+
+.form__mensaje[hidden] {
+  display: none;
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}

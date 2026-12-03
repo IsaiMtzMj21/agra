@@ -1,0 +1,261 @@
+/* ============================================================
+   pedidos.css — Gestión de Pedidos y Reservas
+   ============================================================ */
+
+.pedidos-wrap {
+  max-width: 1040px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.pedidos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.pedidos-titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 1.8rem;
+  color: #fff;
+  margin-bottom: 0.3rem;
+}
+
+.pedidos-subtitulo {
+  font-family: var(--fuente-texto);
+  font-size: 0.95rem;
+  color: #d1d5db;
+  margin: 0;
+}
+
+/* ---- Filtros por Estado ---- */
+.pedidos-filtros {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filtro-btn {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  background: #fff;
+  font-family: var(--fuente-texto);
+  font-size: 0.85rem;
+  color: var(--texto);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.18s;
+}
+
+.filtro-btn:hover {
+  background: #f3f4f6;
+}
+
+.filtro-btn.activo {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ---- Lista y Tarjetas de Pedidos ---- */
+.pedidos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pedido-card {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition: box-shadow 0.18s;
+}
+
+.pedido-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.pedido-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f3f4f6;
+  padding-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pedido-card__id {
+  font-family: var(--fuente-titulos);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #4b5563;
+}
+
+.pedido-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.badge--Pendiente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge--Confirmado {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge--Entregado {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.badge--Cancelado {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.pedido-card__cuerpo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.pedido-dato {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.pedido-dato__etiqueta {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.pedido-dato__valor {
+  font-size: 0.98rem;
+  color: var(--texto);
+}
+
+.pedido-dato__valor strong {
+  font-family: var(--fuente-titulos);
+  color: #166534;
+}
+
+.pedido-contacto a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.pedido-contacto a:hover {
+  text-decoration: underline;
+}
+
+.pedido-notas {
+  grid-column: 1 / -1;
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.88rem;
+  color: #4b5563;
+}
+
+/* ---- Acciones de la Tarjeta ---- */
+.pedido-card__acciones {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  border-top: 1px solid #f3f4f6;
+  padding-top: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.btn-pedido {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-family: var(--fuente-botones);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: background 0.18s, opacity 0.18s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-pedido:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.btn-pedido--confirmar {
+  background: #2563eb;
+  color: #fff;
+}
+.btn-pedido--confirmar:hover { background: #1d4ed8; }
+
+.btn-pedido--entregar {
+  background: var(--verde);
+  color: #fff;
+}
+.btn-pedido--entregar:hover { background: #155e28; }
+
+.btn-pedido--cancelar {
+  background: #fff;
+  border: 1px solid #fca5a5;
+  color: #dc2626;
+}
+.btn-pedido--cancelar:hover { background: #fef2f2; }
+
+/* ---- Estado Vacío ---- */
+.pedidos-vacio {
+  text-align: center;
+  padding: 3.5rem 1rem;
+  color: #9ca3af;
+  background: #fff;
+  border: 1px dashed var(--borde);
+  border-radius: 12px;
+}
+
+.pedidos-vacio__icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+/* ---- Alerta ---- */
+.alerta-pedidos {
+  padding: 0.9rem 1.1rem;
+  border-radius: 8px;
+  font-family: var(--fuente-texto);
+  font-size: 0.93rem;
+  margin-bottom: 1.2rem;
+}
+.alerta-pedidos--exito { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+.alerta-pedidos--error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+

@@ -1,0 +1,292 @@
+/* ==========================================================
+   AgroMaps · Index por defecto (sin sesión)
+   ========================================================== */
+
+:root {
+  --verde: #009a00;
+  --verde-oscuro: #007a00;
+  --negro: #000000;
+  --blanco: #ffffff;
+  --gris-legal: #d4d4d4;
+
+  --fuente-titulos: "Montserrat", sans-serif;
+  --fuente-texto: "Ubuntu", sans-serif;
+  /* Droid Sans ya no está en Google Fonts; Noto Sans es su sucesora directa */
+  --fuente-botones: "Droid Sans", "Noto Sans", sans-serif;
+
+  --alto-header: 3.6rem;
+}
+
+/* 
+@font-face {
+  font-family: "Droid Sans";
+  src: url("../fonts/DroidSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--negro);
+  color: var(--blanco);
+  font-family: var(--fuente-texto);
+}
+
+/* ---------- Encabezado ---------- */
+
+.site-header {
+  flex: 0 0 var(--alto-header);
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+  background: var(--negro);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  color: var(--blanco);
+  text-decoration: none;
+}
+
+/* El logotipo incluye el texto; se recorta para mostrar solo el pin,
+   porque el nombre aparece al lado como texto. */
+.brand__logo {
+  width: 4.6rem;
+  aspect-ratio: 564 / 355;
+  object-fit: cover;
+  object-position: top;
+}
+
+.brand__name {
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Escenario con imagen de fondo ---------- */
+
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 34rem;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.1) 45%, rgba(0, 0, 0, 0.25) 100%),
+    url("../img/fondo-home.png") center bottom / cover no-repeat;
+}
+
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(2rem, 7vh, 4.5rem) 1.5rem 0;
+  text-align: center;
+}
+
+.hero__intro {
+  max-width: 40rem;
+}
+
+.hero h1 {
+  margin: 0 0 clamp(2rem, 9vh, 5rem);
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+  line-height: 1.15;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.hero p {
+  margin: 0 auto;
+  max-width: 36rem;
+  font-family: var(--fuente-texto);
+  font-weight: 500;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.5;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Botones ---------- */
+
+.hero__actions {
+  margin-top: auto;
+  margin-bottom: clamp(1.5rem, 5vh, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.5rem, 6vh, 3.5rem);
+}
+
+.btn {
+  min-width: 10rem;
+  padding: 0.8rem 1.6rem;
+  background: var(--verde);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+  color: var(--blanco);
+  font-family: var(--fuente-botones);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--verde-oscuro);
+}
+
+.btn:focus-visible,
+.site-footer a:focus-visible,
+.brand:focus-visible {
+  outline: 3px solid var(--blanco);
+  outline-offset: 3px;
+}
+
+/* ---------- Recuadro Sustentable ---------- */
+
+.banner-sustentable {
+  width: 100%;
+  max-width: 58rem;
+  margin: 1.5rem auto 2.5rem;
+  background: var(--blanco);
+  color: #1f2937;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.banner-sustentable__contenedor {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+}
+
+.banner-sustentable__texto {
+  padding: 2.2rem 2.2rem 2.2rem 2.5rem;
+}
+
+.banner-sustentable__tag {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  background: #dcfce7;
+  color: #166534;
+  font-family: var(--fuente-botones);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+
+.banner-sustentable__titulo {
+  margin: 0 0 1rem;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: #15803d;
+  background: linear-gradient(135deg, #166534 0%, #15803d 50%, #0284c7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.banner-sustentable__parrafo {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  line-height: 1.6;
+  color: #374151;
+}
+
+.banner-sustentable__parrafo strong {
+  color: #166534;
+}
+
+.banner-sustentable__media {
+  position: relative;
+  height: 100%;
+  min-height: 16rem;
+  overflow: hidden;
+}
+
+.banner-sustentable__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.banner-sustentable__pie-foto {
+  position: absolute;
+  bottom: 0.85rem;
+  right: 0.85rem;
+  padding: 0.35rem 0.75rem;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 6px;
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 860px) {
+  .banner-sustentable__contenedor {
+    grid-template-columns: 1fr;
+  }
+
+  .banner-sustentable__media {
+    min-height: 12rem;
+    order: -1;
+  }
+
+  .banner-sustentable__texto {
+    padding: 1.6rem 1.4rem;
+  }
+}
+
+/* ---------- Pie de página ---------- */
+
+.site-footer {
+  padding: 0 1.5rem 1.1rem;
+  text-align: center;
+}
+
+.site-footer a {
+  color: var(--gris-legal);
+  font-family: var(--fuente-texto);
+  font-weight: 500;
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--blanco);
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}

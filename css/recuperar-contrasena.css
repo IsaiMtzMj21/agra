@@ -1,0 +1,161 @@
+/* ==========================================================
+   AGRA · Recuperación de contraseña (CSS específico)
+   ========================================================== */
+
+.pagina-recuperar {
+  --accion: #2563eb;
+  --accion-hover: #1d4ed8;
+}
+
+.recuperar__instruccion {
+  margin: -0.5rem 0 1.5rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+/* Input para código numérico centrado y espaciado */
+.input-codigo {
+  text-align: center;
+  font-size: 1.6rem !important;
+  letter-spacing: 0.5rem;
+  font-weight: 700;
+  font-family: monospace, sans-serif !important;
+}
+
+/* Botones secundarios */
+.btn-secundario {
+  width: 100%;
+  margin-top: 0.8rem;
+  padding: 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--texto-suave);
+  font-family: var(--fuente-botones);
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secundario:hover {
+  background: #f3f4f6;
+  color: var(--texto);
+}
+
+.btn--verde {
+  background: #1a7f37;
+}
+
+.btn--verde:hover {
+  background: #146c2e;
+}
+
+/* Acciones en paso de opciones */
+.acciones-recuperacion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.acciones-recuperacion .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  text-decoration: none;
+}
+
+.separador {
+  position: relative;
+  text-align: center;
+  margin: 0.3rem 0;
+}
+
+.separador::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--borde);
+}
+
+.separador span {
+  position: relative;
+  padding: 0 0.8rem;
+  background: var(--blanco);
+  color: var(--texto-pie);
+  font-size: 0.85rem;
+}
+
+/* Requisitos de la contraseña interactivos */
+.requisitos {
+  margin: -0.4rem 0 1.2rem;
+  padding: 0.75rem 0.9rem;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+
+.requisitos__titulo {
+  margin: 0 0 0.4rem;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.requisitos ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: var(--texto-suave);
+}
+
+.requisitos li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color 0.15s ease;
+}
+
+.requisitos li.cumplido {
+  color: #166534;
+  font-weight: 500;
+}
+
+.requisitos li.cumplido .icono-check {
+  color: #166534;
+}
+
+.requisitos li.cumplido .icono-check::after {
+  content: "✓";
+}
+
+.requisitos li.cumplido .icono-check {
+  font-size: 0;
+}
+
+.requisitos li.cumplido .icono-check::after {
+  font-size: 0.85rem;
+}
+
+.error-coincidencia {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--error);
+}
+
+/* Mensaje exitoso */
+.form__mensaje--exito {
+  border-color: #86efac;
+  background: #f0fdf4;
+  color: #166534;
+}
+

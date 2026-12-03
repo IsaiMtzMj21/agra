@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AGRA | Recuperar contraseña</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Noto+Sans:wght@700&family=Ubuntu:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="../css/recuperar-contrasena.css">
+  <script src="../js/carrusel.js" defer></script>
+  <script src="../js/recuperar-contrasena.js" defer></script>
+</head>
+<body class="pagina-recuperar">
+
+  <div class="auth">
+
+    <!-- Carrusel lateral -->
+    <aside class="auth__media">
+      <div class="carrusel" data-carrusel role="region" aria-roledescription="carrusel" aria-label="Imágenes de AGRA"></div>
+    </aside>
+
+    <main class="auth__panel">
+      <div class="auth__contenido">
+
+        <a class="auth__logo" href="../index.html" aria-label="AGRA, ir al inicio">
+          <img src="../img/logo-agra-text.png" alt="AGRA">
+        </a>
+
+        <!-- PASO 1: Ingresar correo -->
+        <section id="paso-correo">
+          <h1>Recuperar Contraseña</h1>
+          <p class="recuperar__instruccion">Ingresa el correo electrónico asociado a tu cuenta de Google o con el que te registraste. Te enviaremos un código de verificación.</p>
+
+          <form class="form" id="form-solicitar">
+            <div class="campo">
+              <label for="correo">Correo electrónico</label>
+              <input id="correo" name="correo" type="email" placeholder="ejemplo@gmail.com" autocomplete="email" required>
+            </div>
+
+            <p class="form__mensaje" id="mensaje-correo" role="alert" hidden></p>
+
+            <button class="btn" type="submit" id="btn-enviar-codigo">Enviar código</button>
+          </form>
+
+          <p class="enlaces">
+            <a href="login.html">← Volver al inicio de sesión</a>
+          </p>
+        </section>
+
+        <!-- PASO 2: Ingresar código de verificación -->
+        <section id="paso-codigo" hidden>
+          <h1>Verificar Código</h1>
+          <p class="recuperar__instruccion">Ingresa el código de 6 dígitos que enviamos a <strong id="correo-destino"></strong>.</p>
+
+          <form class="form" id="form-codigo">
+            <div class="campo">
+              <label for="codigo">Código de verificación</label>
+              <input id="codigo" name="codigo" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" class="input-codigo" autocomplete="one-time-code" required>
+            </div>
+
+            <p class="form__mensaje" id="mensaje-codigo" role="alert" hidden></p>
+
+            <button class="btn" type="submit" id="btn-validar-codigo">Validar código</button>
+
+            <button type="button" class="btn-secundario" id="btn-reenviar">Reenviar código</button>
+          </form>
+
+          <p class="enlaces">
+            <a href="#" id="enlace-cambiar-correo">Cambiar correo</a>
+          </p>
+        </section>
+
+        <!-- PASO 3: Opciones (Cambiar contraseña o Entrar directamente) -->
+        <section id="paso-opciones" hidden>
+          <h1>¡Código Verificado!</h1>
+          <p class="recuperar__instruccion">Hola <strong id="nombre-usuario"></strong>, ¿qué deseas hacer a continuación?</p>
+
+          <div class="acciones-recuperacion">
+            <button type="button" class="btn btn--verde" id="btn-opcion-cambiar">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Cambiar mi contraseña</span>
+            </button>
+
+            <div class="separador"><span>o</span></div>
+
+            <button type="button" class="btn" id="btn-opcion-entrar">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+              <span>Entrar al sitio directamente</span>
+            </button>
+          </div>
+
+          <p class="form__mensaje" id="mensaje-opciones" role="alert" hidden></p>
+        </section>
+
+        <!-- PASO 4: Formulario de cambio de contraseña con requisitos -->
+        <section id="paso-nueva-contrasena" hidden>
+          <h1>Nueva Contraseña</h1>
+          <p class="recuperar__instruccion">Crea una nueva contraseña segura para tu cuenta.</p>
+
+          <form class="form" id="form-cambiar">
+            <div class="campo">
+              <label for="nueva-contrasena">Nueva contraseña</label>
+              <input id="nueva-contrasena" name="contrasena" type="password" minlength="8" maxlength="72" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required>
+            </div>
+
+            <!-- Lista interactiva de requisitos de seguridad -->
+            <div class="requisitos" id="lista-requisitos">
+              <p class="requisitos__titulo">Requisitos de la contraseña:</p>
+              <ul>
+                <li id="req-longitud"><span class="icono-check">○</span> Mínimo 8 caracteres</li>
+                <li id="req-mayus"><span class="icono-check">○</span> Al menos una letra mayúscula</li>
+                <li id="req-minus"><span class="icono-check">○</span> Al menos una letra minúscula</li>
+                <li id="req-numero"><span class="icono-check">○</span> Al menos un número</li>
+              </ul>
+            </div>
+
+            <div class="campo">
+              <label for="confirmar-contrasena">Confirmar nueva contraseña</label>
+              <input id="confirmar-contrasena" name="confirmar" type="password" placeholder="Repite tu contraseña" autocomplete="new-password" required>
+              <span class="error-coincidencia" id="error-coincidencia" hidden>Las contraseñas no coinciden</span>
+            </div>
+
+            <p class="form__mensaje" id="mensaje-cambio" role="alert" hidden></p>
+
+            <button class="btn btn--verde" type="submit" id="btn-guardar-contrasena">Guardar y acceder</button>
+
+            <button type="button" class="btn-secundario" id="btn-volver-opciones">← Volver a opciones</button>
+          </form>
+        </section>
+
+      </div>
+
+      <footer class="auth__pie">AGRA Web v1.0 · Codexia</footer>
+    </main>
+
+  </div>
+
+</body>
+</html>
+
